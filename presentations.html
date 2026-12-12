@@ -9,16 +9,12 @@
     <title>Christoph Huber – Presentations</title>
 
     <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/font-awesome.min.css" rel="stylesheet">
-    <link href="css/bootstrap-social.css" rel="stylesheet">
-    <link href="css/scrolling-nav.css" rel="stylesheet">
     <link href="css/chcss.css" rel="stylesheet">
     <link href="css/fonts.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
 
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -29,36 +25,35 @@
     </script>
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top" class="lato-regular" style="padding-top: 50px; font-size:15px;">
+<body id="page-top" class="lato-regular" style="padding-top: 50px; font-size:15px;">
 
     <nav class="navbar navbar-default navbar-fixed-top roboto-slab-regular" role="navigation">
         <div class="container">
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand page-scroll" href="index.html#page-top">Christoph Huber</a>
+                <a class="navbar-brand" href="index.html#page-top">Christoph Huber</a>
             </div>
             <div id="navbar" class="collapse navbar-collapse navbar-main-collapse">
                 <ul class="nav navbar-nav">
-                    <li class="hidden"><a class="page-scroll" href="#page-top"></a></li>
-                    <li><a class="page-scroll" style="padding-left:15px"></a></li>
+                    <li><a style="padding-left:15px"></a></li>
                     <li><a href="research.html">Research</a></li>
                     <li><a href="teaching.html">Teaching</a></li>
                     <li><a href="cv.html">CV</a></li>
                     <li><a href="downloads.html">Downloads</a></li>
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a class="page-scroll" href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div id="jumbo-random" class="jumbotron jumbo-bg-3" style="padding-top: 18px; padding-bottom: 18px;">
+    <div id="jumbo-random" class="jumbotron jumbo-bg-1" style="padding-top: 18px; padding-bottom: 18px;">
         <div style="height: 180px; position: relative;">
             <div class="container roboto-slab-regular" style="max-width:950px; background: rgba(255,255,255,0.82);
             padding-top:15px; padding-bottom:0px; margin-top:5px;
@@ -110,7 +105,7 @@
                     <p style="font-size:13px; color:#6B6B6B; margin-bottom:4px;">
                         Presentation slides.
                         <a href="#" id="pw-lock" style="float:right; font-size:12px; color:#B8664D;">
-                            <i class="fas fa-lock"></i> Lock
+                            <svg class="icon-svg" style="width:.8em;height:1em;vertical-align:-0.125em" viewBox="0 0 1152 1792" aria-hidden="true"><path fill="currentColor" transform="matrix(1 0 0 -1 0 1536)" d="M320 768h512v192q0 106 -75 181t-181 75t-181 -75t-75 -181v-192zM1152 672v-576q0 -40 -28 -68t-68 -28h-960q-40 0 -68 28t-28 68v576q0 40 28 68t68 28h32v192q0 184 132 316t316 132t316 -132t132 -316v-192h32q40 0 68 -28t28 -68z"/></svg> Lock
                         </a>
                     </p>
                     <hr style="margin-top:4px; margin-bottom:16px;">
@@ -147,13 +142,10 @@
 
     <div style="padding-bottom: 80px"></div>
 
-    <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.easing.min.js"></script>
-    <script src="js/scrolling-nav.js"></script>
     <script src="js/presentations-data.js"></script>
     <script src="js/presentations-auth.js"></script>
 
+    <script src="js/site.js"></script>
 </body>
 
 </html>

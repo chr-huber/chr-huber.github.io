@@ -1,8 +1,4 @@
 
-#more {
-    display: none;
-}
-
 h3 {
     font-family: "Roboto Slab", serif;
     font-optical-sizing: auto;
@@ -34,73 +30,13 @@ h3 {
     z-index: -1;
 }
 
-.jumbo-bg-1 {
+.jumbo-bg-1 { /* banner photo on all inner pages */
     position: relative;
     background-size: cover;
     background-position: center;
 }
 
 .jumbo-bg-1::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url("../views/aalto_0.webp") no-repeat center center;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.6;
-    z-index: -1;
-}
-
-.jumbo-bg-2 {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-}
-
-.jumbo-bg-2::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url("../views/aalto_0.webp") no-repeat center center;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.6;
-    z-index: -1;
-}
-
-.jumbo-bg-3 {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-}
-
-.jumbo-bg-3::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url("../views/aalto_0.webp") no-repeat center center;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.6;
-    z-index: -1;
-}
-
-.jumbo-bg-4 {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-}
-
-.jumbo-bg-4::before {
     content: "";
     position: absolute;
     top: 0;
@@ -139,55 +75,12 @@ button.btn-default{
 font-size: 10.5px;
 font-family: Verdana;
 }
-a.btn.jumbo {
-margin-left: 1px;
-margin-top: 1px;
-margin-bottom: 1px;
-padding: 1px 7px;
-font-weight: light;
-font-size: 10px;
-font-family: Verdana;
-background: rgba(139, 69, 19, .6);  /* Saddle brown accent */
-color: white;
-border-color: rgba(139, 69, 19, .8);
-}
-a.btn.jumbo:hover {
-margin-left: 1px;
-margin-top: 1px;
-margin-bottom: 1px;
-padding: 1px 7px;
-font-weight: light;
-font-size: 10px;
-font-family: Roboto;
-background: rgba(139, 69, 19, .9);  /* Saddle brown accent */
-color: white;
-border-color: rgba(139, 69, 19, .8);
-}
-span.label {
-padding: 5px 8px;
-font-weight: light;
-font-family: Verdana;
-font-size: 9.5px;
-}
 .papers {
 font-size: 16px;
 }
-.workinprogress,
 .presentations,
-.grants,
 .refereeing {
 font-size: 14px;
-}
-.publicationsheader {
-font-size: 18px;
-font-stretch: expanded;
-font-weight: 600;
-letter-spacing: 0.3px;
-color: #4A4A4A;
-padding-top: 12px;
-padding-bottom: 6px;
-border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-margin-bottom: 6px;
 }
 .authors {
 font-weight: 300; 
@@ -200,9 +93,6 @@ font-weight: 400;
 font-size:12px;
 font-style: italic;
 padding-top: 6px;
-}
-.pub-year {
-font-style: normal;
 }
 .publication-item {
 padding: 8px 10px 10px;
@@ -342,24 +232,6 @@ margin-right: 4px;
 .active-ch {
     color: #ffffff;  /* White text for contrast */
     background-color: #4A6278;  /* Lighter slate blue-gray */
-}
-a.clickable-panel:hover {
-color: #000!important;
-text-decoration: none;
-}
-a.clickable-panel:active {
-color: #000!important;
-text-decoration: none;
-}
-a.clickable-panel:focus {
-color: #000!important;
-text-decoration: none;
-}
-.clickable-panel .panel {
-border-width: 0;
-border-radius:0%;
-margin:0;
-/* min-height: 95px; */
 }
 
 /* OPTION 3: MIXED COLOR SCHEME */
@@ -641,6 +513,13 @@ html {
 }
 
 @media (max-width: 600px) {
+    /* Jump links: plain spacing instead of dots, so wrapped lines don't start with "·" */
+    .content .section-nav {
+        gap: 6px 18px;
+    }
+    .content .section-nav a + a::before {
+        content: none;
+    }
     .dated-list li {
         grid-template-columns: 64px 1fr;
     }
@@ -818,7 +697,7 @@ html {
 .content.home .contact-block .social a {
     text-align: center;
 }
-.contact-block .social .icon-svg {
+.icon-svg {
     width: 1.05em;
     height: 1em;
     vertical-align: -0.125em;
@@ -937,4 +816,9 @@ html {
     .content .course-list .term {
         text-align: left;
     }
+}
+
+/* Jumping to #contact etc. should not hide the heading under the fixed navbar */
+section[id] {
+    scroll-margin-top: 60px;
 }
