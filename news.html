@@ -23,14 +23,8 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
     <script src="js/bootstrap.min.js"></script>
 
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <!-- Include the table using JavaScript -->
-    <script>
-        $(document).ready(function() {
-        // Load the table content into the container
-        $("#table-news").load("views/news.html");
-        });
-    </script>    
+    <script src="js/news-data.js"></script>
+    <script src="js/news.js"></script>
 
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -97,7 +91,7 @@
                 </div>
             </div>
             -->
-            <div id="table-news"></div>
+            <div id="news-list" class="news-target"></div>
             <p class="site-footer">© 2026 Christoph Huber</p>
 
         </div>

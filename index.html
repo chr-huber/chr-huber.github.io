@@ -20,14 +20,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
 
     
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <!-- Include the table using JavaScript -->
-    <script>
-        $(document).ready(function() {
-        // Load the table content into the container
-        $("#table-news").load("views/news.html");
-        });
-    </script>    
+    <script src="js/news-data.js"></script>
+    <script src="js/news.js"></script>
 
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -113,7 +107,7 @@
             <div style="font-size:11pt;">
                 <h3 style="text-align:center;">News</h3>
                 <div class="row lato-light" style="padding-left:15px;padding-right:15px;">
-                    <div id="table-news" class="news-compact"></div>
+                    <div id="news" class="news-target news-compact" data-limit="4"></div>
                 </div>
                 <p class="more-link" style="margin-bottom:0;"><a href="news.html">All news</a></p>
             </div>
