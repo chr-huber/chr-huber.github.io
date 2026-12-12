@@ -14,6 +14,10 @@
 
 window.NEWS_DATA = [
     {
+        date: '2026-12',
+        text: 'New working paper out on SSRN: <a href="https://dx.doi.org/10.2139/ssrn.7808019" target="_blank">What Matters to Investors Around the World</a> (with Q. Ouyang, E. Rantapuska, P. Smeets). Explore the data and find more information on <a href="https://fingips.aalto.fi" target="_blank">fingips.aalto.fi</a>.'
+    },
+    {
         date: '2026-11',
         text: 'An important crowd-science project I have contributed to, based on our <a href="https://manydesigns.pages.dev/" target="_blank">#ManyDesigns</a> framework, has been published in <i>Nature Human Behaviour</i>: <a href="https://doi.org/10.1038/s41562-026-02629-8" target="_blank">Fifty-five crowdsourced designs assessing carbon pricing support in the USA</a> (Holzknecht, Schwaiger, Blanco, et al., 2026).'
     },

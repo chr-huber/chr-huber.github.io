@@ -261,11 +261,15 @@
         renderSection('Book Chapters', data.bookChapters, 'pub-chapters');
         renderSection('Contributions to Crowd-Science Projects', data.crowdScience, 'pub-crowdscience');
         renderSection(null, data.workingPapers, 'pub-working');
-        // Homepage: compact lists (no abstracts), same data as research.html
-        var homeWorking = (data.workingPapers || []).filter(function (p) { return !p.hideOnHome; });
+        // Homepage: entries marked showOnHome in publications-data.js.
+        // Working papers -> "Working Papers"; everything else -> "Recent Publications".
+        function onHome(list) { return (list || []).filter(function (p) { return p.showOnHome; }); }
+        var homeWorking = onHome(data.workingPapers);
+        var homeRecent = onHome(data.journalArticles)
+            .concat(onHome(data.bookChapters), onHome(data.crowdScience));
         // Homepage display: 'abstract', 'list' or 'card' (see renderPubItem)
         renderSection(null, homeWorking, 'home-working', false, 'abstract');
-        renderSection(null, (data.journalArticles || []).slice(0, 4), 'home-recent', false, 'list');
+        renderSection(null, homeRecent, 'home-recent', false, 'list');
         bindClampedAbstracts(document);
         bindPublicationInteractions(document);
     });

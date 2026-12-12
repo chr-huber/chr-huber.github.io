@@ -1,4 +1,4 @@
-// Publications data for research.html (all) and index.html (working papers + latest 4 journal articles)
+// Publications data for research.html (all entries) and index.html (entries with showOnHome: true)
 //
 // HOW TO ADD A PAPER: copy the template below and paste it as the FIRST entry of the right list:
 //   journalArticles, bookChapters, crowdScience or workingPapers (order on the page = order here).
@@ -6,6 +6,7 @@
 //
 //     {
 //         id: 'Huber2027Short',              // any unique name, no spaces
+//         showOnHome: true,                   // also list on the homepage (leave out if not)
 //         year: 2027,                         // shown after the authors; leave out if forthcoming
 //         title: 'Paper title',
 //         titleUrl: 'https://doi.org/...',    // where the title links to
@@ -20,7 +21,8 @@
 //
 // Optional: media: [{ text: 'Blog post', url: '...' }]   -> "media" link with a list of coverage
 // Optional: authorNotes: ['My role ...']                 -> bullet points under the authors
-// Optional: hideOnHome: true                             -> working paper not shown on the homepage
+// showOnHome: entries from workingPapers appear under "Working Papers" on the homepage,
+//   entries from the other lists under "Recent Publications" (same order as here).
 // If a text contains an apostrophe ('), write it as \' or wrap the text in "double quotes" instead.
 
 window.PUBLICATIONS_DATA = {
@@ -28,6 +30,7 @@ window.PUBLICATIONS_DATA = {
     journalArticles: [
         {
             id: 'Huber2024REAM',
+            showOnHome: true,
             title: 'Do experimental asset market results replicate? High-powered preregistered replications of 17 key results',
             titleUrl: 'https://doi.org/10.1111/jofi.70100',
             authors: 'Huber, C., Holzmeister, F., Johannesson, M., K\u00f6nig-Kersting, C., Dreber, A., Huber, J., Kirchler, M.',
@@ -41,6 +44,7 @@ window.PUBLICATIONS_DATA = {
         },        
         {
             id: 'HuberRose2025',
+            showOnHome: false,
             year: 2025,
             title: 'Presenting return charts in investment decisions',
             titleUrl: 'https://doi.org/10.1016/j.jbef.2025.101040',
@@ -54,6 +58,7 @@ window.PUBLICATIONS_DATA = {
         },
         {
             id: 'HuberKoenig2022',
+            showOnHome: false,
             year: 2025,
             title: 'Experimenting with Financial Professionals',
             titleUrl: 'https://doi.org/10.1016/j.jbankfin.2024.107329',
@@ -67,6 +72,7 @@ window.PUBLICATIONS_DATA = {
         },
         {
             id: 'Fullbrunn2023',
+            showOnHome: false,
             year: 2024,
             title: 'Heterogeneity of Beliefs and Trading Behavior: A Reexamination',
             titleUrl: 'https://doi.org/10.1017/S002210902300011X',
@@ -339,7 +345,19 @@ window.PUBLICATIONS_DATA = {
 
     workingPapers: [
         {
+            showOnHome: true,
+            id: 'Huber2026WhatMatters',
+            title: 'What Matters to Investors Around the World',
+            titleUrl: 'https://dx.doi.org/10.2139/ssrn.7808019',
+            authors: '(with Q. Ouyang, E. Rantapuska, P. Smeets)',
+            abstract: "What matters to investors when they decide how much to hold in stocks? Does this differ around the world? We survey 28,504 individuals in 26 countries, covering three-quarters of world GDP, about the importance of 44 equity allocation factors. The need to keep cash for routine expenses, the risk of health expenses, capital income taxes, rare economic disasters, and a lack of investment knowledge matter the most. Religious values and advice from social media matter the least. Cross-country differences are most pronounced for social factors, such as religion and advice, and for financial constraints, such as having too little wealth to invest. Yet the ranking of factors is very similar across the globe, with an average rank correlation of 0.77 across country pairs. Four of the five most important equity allocation factors are central to rational models of portfolio choice.",
+            links: [
+                { label: 'preprint', url: 'https://dx.doi.org/10.2139/ssrn.7808019' }
+            ]
+        },        
+        {
             id: 'Huber2026CodePaper',
+            showOnHome: true,
             title: 'Code-Paper Consistency in Economics and Finance',
             titleUrl: 'https://dx.doi.org/10.2139/ssrn.7681378',
             authors: '(with P.F. Seidel, S. Seyfi, E. Vihriälä)',
@@ -350,6 +368,7 @@ window.PUBLICATIONS_DATA = {
         },        
         {
             id: 'Blackburn2022',
+            showOnHome: false,
             title: 'Cooperation among an anonymous group protected Bitcoin during failures of decentralization',
             titleUrl: 'https://doi.org/10.48550/arXiv.2206.02871',
             authors: '(with A. Blackburn, Y. Eliaz, M.S. Shamim, D. Weisz, G. Seshadri, K. Kim, S. Hang, E. Lieberman Aiden)',
@@ -365,7 +384,6 @@ window.PUBLICATIONS_DATA = {
         },
         {
             id: 'HuberRose2019',
-            hideOnHome: true,   // inactive: not listed on the homepage
             title: 'Individual Attitudes and Market Dynamics Towards Imprecision',
             titleUrl: 'https://econpapers.repec.org/RePEc:inn:wpaper:2019-06',
             authors: '(with J. Rose; inactive working paper)',
