@@ -127,17 +127,35 @@
         });
     }
 
-    function renderPubItem(pub, isInitiallyExpanded) {
-        var hasAbstract = pub.abstract && pub.abstract.length > 0;
-        var hasMedia = pub.media && pub.media.length > 0;
-        var hasLinks = pub.links && pub.links.length > 0;
+    // mode: undefined = full research-page entry (click to open abstract)
+    //       'card'     = homepage card, whole card links to the paper
+    //       'list'     = homepage plain entry: title, authors, journal
+    //       'abstract' = homepage plain entry with the abstract shown (clamped, "more")
+    // "more" / "less" for clamped homepage abstracts; the button only shows if text is cut off
+    function bindClampedAbstracts(root) {
+        var blocks = root.querySelectorAll('.home-abstract');
+        Array.prototype.forEach.call(blocks, function (block) {
+            var btn = block.nextElementSibling;
+            if (!btn || !btn.classList.contains('abstract-more')) return;
+            if (block.scrollHeight > block.clientHeight + 2) btn.hidden = false;
+            btn.addEventListener('click', function () {
+                var open = block.classList.toggle('clamped') === false;
+                btn.textContent = open ? 'less' : 'more';
+            });
+        });
+    }
+
+    function renderPubItem(pub, isInitiallyExpanded, mode) {
+        var hasAbstract = !mode && pub.abstract && pub.abstract.length > 0;
+        var hasMedia = !mode && pub.media && pub.media.length > 0;
+        // Homepage modes link via the title only; the link row is for research.html
+        var hasLinks = !mode && pub.links && pub.links.length > 0;
         var startsExpanded = hasAbstract && !!isInitiallyExpanded;
-        var itemClasses = 'row publication-item' + (hasAbstract ? ' has-abstract' : '') + (startsExpanded ? ' abstract-expanded' : '');
+        var itemClasses = 'publication-item' + (mode === 'card' ? ' pub-card' : '') + (mode === 'list' || mode === 'abstract' ? ' pub-plain' : '') + (hasAbstract ? ' has-abstract' : '') + (startsExpanded ? ' abstract-expanded' : '');
         var itemAttrs = hasAbstract
             ? ' tabindex="0" role="button" aria-expanded="' + (startsExpanded ? 'true' : 'false') + '" aria-controls="' + pub.id + '-abstract" aria-label="Show abstract for ' + escapeHtml(pub.title) + '"'
             : '';
         var html = '<div class="' + itemClasses + '"' + itemAttrs + '>';
-        html += '<div class="col-xs-12">';
         html += '<div class="publication-main">';
         if (hasAbstract) {
             html += '<span class="publication-indicator" aria-hidden="true"></span>';
@@ -149,36 +167,53 @@
             html += '<span class="publication-title">' + pub.title + '</span>';
         }
 
+        // Without a journal line, authors share the line with the links (saves a row)
+        var authorsInMeta = !pub.journalInfo && !(pub.authorNotes && pub.authorNotes.length);
+        var authorsHtml = '';
         if (pub.authors) {
             var yearParen = pub.year ? ' (' + pub.year + ')' : '';
-            html += '<div class="authors">' + pub.authors + yearParen + '</div>';
+            authorsHtml = pub.authors + yearParen;
+            if (!authorsInMeta) {
+                html += '<div class="authors">' + authorsHtml + '</div>';
+            }
         }
 
-        if (pub.journalInfo) {
-            html += '<div class="journalinfo">' + pub.journalInfo + '</div>';
+        if (pub.authorNotes && pub.authorNotes.length) {
+            html += '<ul class="pub-notes">';
+            pub.authorNotes.forEach(function (note) {
+                html += '<li>' + note + '</li>';
+            });
+            html += '</ul>';
+        }
+
+        // Journal + links share one line
+        if (pub.journalInfo || hasLinks || hasMedia || (authorsInMeta && authorsHtml)) {
+            html += '<div class="pub-meta">';
+            if (pub.journalInfo) {
+                html += '<span class="journalinfo">' + pub.journalInfo + '</span>';
+            } else if (authorsInMeta && authorsHtml) {
+                html += '<span class="authors">' + authorsHtml + '</span>';
+            }
+            if (hasLinks || hasMedia) {
+                html += '<span class="pub-links">';
+                if (hasLinks) {
+                    pub.links.forEach(function (link) {
+                        html += '<a class="pub-tag" href="' + link.url + '" target="_blank">' + link.label + '</a>';
+                    });
+                }
+                if (hasMedia) {
+                    html += '<a class="pub-tag media-toggle" href="#' + pub.id + '-media" aria-controls="' + pub.id + '-media" aria-expanded="false">media</a>';
+                }
+                html += '</span>';
+            }
+            html += '</div>';
         }
 
         html += '</div>';
 
-        if (pub.authorNotes && pub.authorNotes.length) {
-            html += '<div class="authors" style="margin-top: 4px; margin-bottom: 8px;"><ul>';
-            pub.authorNotes.forEach(function (note) {
-                html += '<li>' + note + '</li>';
-            });
-            html += '</ul></div>';
-        }
-
-        if (hasAbstract || hasLinks || hasMedia) {
-            html += '<div class="material">';
-            if (hasLinks) {
-                pub.links.forEach(function (link) {
-                    html += '<a class="pub-tag" href="' + link.url + '" target="_blank">' + link.label + '</a>';
-                });
-            }
-            if (hasMedia) {
-                html += '<a class="btn btn-default media-toggle" href="#' + pub.id + '-media" aria-controls="' + pub.id + '-media" aria-expanded="false">media</a>';
-            }
-            html += '</div>';
+        if (mode === 'abstract' && pub.abstract) {
+            html += '<div class="home-abstract clamped">' + pub.abstract + '</div>';
+            html += '<button type="button" class="abstract-more" hidden>more</button>';
         }
 
         if (hasAbstract) {
@@ -201,23 +236,21 @@
             html += '</div></div>';
         }
 
-        html += '</div></div>';
+        html += '</div>';
         return html;
     }
 
-    function renderSection(title, items, containerId, expandFirstItem) {
+    function renderSection(title, items, containerId, expandFirstItem, mode) {
         if (!items || !items.length) return;
         var el = document.getElementById(containerId);
         if (!el) return;
         var html = '';
         if (title) {
-            html += '<div class="publicationsheader">' + title + '</div>';
+            html += '<h4 class="pub-group">' + title + '</h4>';
         }
-        html += '<div class="container" style="width:100%; padding-left:0; padding-right:4;">';
         items.forEach(function (pub, index) {
-            html += renderPubItem(pub, !!expandFirstItem && index === 0);
+            html += renderPubItem(pub, !!expandFirstItem && index === 0, mode);
         });
-        html += '</div>';
         el.innerHTML = html;
     }
 
@@ -228,6 +261,12 @@
         renderSection('Book Chapters', data.bookChapters, 'pub-chapters');
         renderSection('Contributions to Crowd-Science Projects', data.crowdScience, 'pub-crowdscience');
         renderSection(null, data.workingPapers, 'pub-working');
+        // Homepage: compact lists (no abstracts), same data as research.html
+        var homeWorking = (data.workingPapers || []).filter(function (p) { return !p.hideOnHome; });
+        // Homepage display: 'abstract', 'list' or 'card' (see renderPubItem)
+        renderSection(null, homeWorking, 'home-working', false, 'abstract');
+        renderSection(null, (data.journalArticles || []).slice(0, 4), 'home-recent', false, 'list');
+        bindClampedAbstracts(document);
         bindPublicationInteractions(document);
     });
 }());

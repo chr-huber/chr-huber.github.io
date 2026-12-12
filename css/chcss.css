@@ -367,7 +367,7 @@ margin:0;
 
 /* Primary link color - Charcoal */
 a {
-    color: #6B6B6B;
+    color: #4A6278;
 }
 
 a:hover {
@@ -402,11 +402,43 @@ h3 {
     color: #2C3E50;  /* Dark slate blue-gray */
 }
 
-#research h3 {
+.content h3 {
     text-align: center;
     border-bottom: 1px solid rgba(44, 62, 80, 0.15);
-    padding-bottom: 6px;
-    margin-bottom: 16px;
+    padding-bottom: 8px;
+    margin-top: 56px;
+    margin-bottom: 8px;
+}
+.content > h3:first-child,
+.content .section-nav ~ h3:first-of-type {
+    margin-top: 28px;
+}
+.content h3[id] {
+    scroll-margin-top: 70px;   /* clear the fixed navbar */
+}
+
+/* Jump links under the banner */
+.content .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 0;
+    margin-top: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+}
+.content .section-nav a {
+    color: #4A6278;
+    text-decoration: none;
+}
+.content .section-nav a + a::before {
+    content: "\00b7";
+    color: #c3c9cf;
+    margin: 0 12px;
+}
+.content .section-nav a:hover,
+.content .section-nav a:focus {
+    color: #B8664D;
 }
 
 /* Panel accent for publications */
@@ -416,4 +448,488 @@ h3 {
 
 .panel-default:hover {
     border-left: 3px solid #4A4A4A;  /* Saddle brown on hover */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Shared content styles (all pages: wrap main column in .content)    */
+/* Type scale: 16px titles · 14px lists · 13px meta                    */
+/* ------------------------------------------------------------------ */
+
+/* Sub-group labels (Journal Articles, Book Chapters, ...) */
+.content .pub-group {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #7b8794;
+    margin: 32px 0 6px;
+}
+.content h3 + div .pub-group:first-child,
+.content h3 + .pub-group {
+    margin-top: 20px;
+}
+
+/* Publication entries: no resting fill; tint only on hover / open.
+   Negative side margin keeps the text flush with headings and rules. */
+.content .publication-item {
+    margin: 0 -14px 2px;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+.content .publication-item.has-abstract:hover,
+.content .publication-item.has-abstract:focus,
+.content .publication-item.abstract-expanded {
+    background: rgba(74, 98, 120, 0.05);
+    border-color: rgba(74, 98, 120, 0.10);
+    box-shadow: none;
+}
+.content .publication-main {
+    padding-right: 28px;
+}
+.content .publication-indicator {
+    top: 4px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+}
+.content .publication-item.abstract-expanded .publication-indicator {
+    top: 8px;
+}
+.content .publication-title {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #2C3E50;
+}
+.content .authors {
+    font-size: 13px;
+    font-weight: 300;
+    color: #555;
+    margin-top: 2px;
+}
+.content .pub-meta .authors {
+    margin-top: 0;
+}
+.content .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+    margin-top: 3px;
+    font-size: 13px;
+}
+.content .journalinfo {
+    font-family: 'Lato', sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+    color: #4A4A4A;
+    padding-top: 0;
+}
+.content .pub-links {
+    margin-left: auto;
+    white-space: nowrap;
+}
+.content a.pub-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 12.5px;
+    color: #7b8794;
+    padding: 0;
+    margin: 0;
+}
+.content a.pub-tag + a.pub-tag::before {
+    content: "\00b7";
+    color: #c3c9cf;
+    margin: 0 6px;
+}
+.content a.pub-tag:hover {
+    color: #B8664D;
+}
+.content .pub-notes {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    font-weight: 300;
+    color: #555;
+}
+.content .abstract {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 10px 0 2px;
+}
+.content .pub-media .abstract {
+    font-size: 13px;
+    padding-top: 6px;
+}
+
+/* Date-column lists (presentations, awards) */
+.dated-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+.dated-list li {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    padding: 3px 0;
+    line-height: 1.45;
+}
+.dated-list .date {
+    color: #7b8794;
+    font-variant-numeric: tabular-nums;
+}
+.dated-list .entry {
+    color: #333;
+}
+.dated-list .place {
+    color: #7b8794;
+}
+.dated-list .place::before {
+    content: "\00b7";
+    margin: 0 7px;
+    color: #c3c9cf;
+}
+.dated-list li.more {
+    display: none;
+}
+.dated-list.expanded li.more {
+    display: grid;
+}
+.content .list-toggle {
+    background: none;
+    border: 0;
+    padding: 8px 0 0 76px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    color: #4A6278;
+    cursor: pointer;
+}
+.content .list-toggle:hover,
+.content .list-toggle:focus {
+    color: #B8664D;
+    outline: none;
+}
+.content .list-toggle::after {
+    content: " \25BE";
+}
+.content .list-toggle[aria-expanded="true"]::after {
+    content: " \25B4";
+}
+
+/* Multi-column plain list (refereeing) */
+.content .column-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+    column-gap: 32px;
+    font-size: 14px;
+    color: #333;
+}
+.content .column-list li {
+    padding: 2px 0;
+    break-inside: avoid;
+}
+
+@media (max-width: 600px) {
+    .dated-list li {
+        grid-template-columns: 64px 1fr;
+    }
+    .content .list-toggle {
+        padding-left: 64px;
+    }
+    .content .column-list {
+        columns: 1;
+    }
+    .content .pub-links {
+        margin-left: 0;
+    }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Site-wide pieces                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Footer line on every page */
+.site-footer {
+    font-family: 'Roboto Slab', serif;
+    font-size: 12px;
+    color: #8a9099;
+    text-align: right;
+    margin-top: 56px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(44, 62, 80, 0.10);
+}
+
+/* "All news ->" style links replacing [bracketed] links */
+.more-link {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13.5px;
+}
+.jumbotron p.more-link {
+    font-size: 13.5px;
+    font-weight: 400;
+}
+.more-link a {
+    color: #4A6278;
+    text-decoration: none;
+}
+.more-link a::after {
+    content: " \2192";
+}
+.more-link a:hover {
+    color: #B8664D;
+}
+
+/* Wider date column (date ranges on the CV) */
+.dated-list.wide li {
+    grid-template-columns: 150px 1fr;
+}
+
+/* News items: longer text, a bit more air */
+.news-list li {
+    padding: 6px 0;
+}
+.news-compact .news-list {
+    margin-top: 4px;
+}
+.news-compact .news-list li:nth-child(n+5) {
+    display: none;
+}
+.news-compact .news-list li {
+    grid-template-columns: 76px 1fr;
+    font-size: 14px;
+}
+
+/* Teaching */
+.content .course-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+.content .course-list li {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 96px;
+    column-gap: 24px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(44, 62, 80, 0.07);
+}
+.content .course-list li:last-child {
+    border-bottom: 0;
+}
+.content .course-list .course {
+    font-size: 15.5px;
+    color: #2C3E50;
+}
+.content .course-list .note {
+    display: block;
+    font-size: 13px;
+    color: #7b8794;
+}
+.content .course-list .inst {
+    display: block;
+    color: #333;
+}
+.content .course-list .prog {
+    display: block;
+    font-size: 13px;
+    color: #7b8794;
+}
+.content .course-list .term {
+    text-align: right;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Downloads */
+.content .resource-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+.content .resource-list li {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    column-gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(44, 62, 80, 0.07);
+}
+.content .resource-list li:last-child {
+    border-bottom: 0;
+}
+.content .resource-list .name {
+    font-size: 15.5px;
+    color: #2C3E50;
+}
+.content .resource-list .links a {
+    white-space: nowrap;
+}
+.content .resource-list .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+}
+
+/* Homepage */
+/* Quiet, left-aligned section headings (Google-Sites style), not the big centred ones */
+.content.home h3,
+.content.home > h3:first-child {
+    font-family: 'Lato', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #2C3E50;
+    text-align: left;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin: 44px 0 10px;
+}
+/* Banner already ends with spacing: no extra gap above the first heading */
+#highlights .content.home > h3:first-child {
+    margin-top: 0;
+}
+.content.home .contact-block {
+    text-align: left;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+.content.home .contact-block p,
+.content.home .contact-block .address {
+    color: #333;
+    margin: 0 0 8px;
+}
+.content.home .contact-block .social a {
+    text-align: center;
+}
+.content.home .contact-block .social {
+    margin-top: 10px;
+}
+.content.home .contact-block .social a:first-child {
+    margin-left: 0;
+}
+.content.home .more-link {
+    text-align: left;
+}
+/* Plain entries (Google-Sites style): no box, abstract shown */
+.content .publication-item.pub-plain {
+    padding-top: 10px;
+    padding-bottom: 12px;
+}
+.content .pub-plain .publication-main {
+    padding-right: 0;
+}
+.content .home-abstract {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: #4A4A4A;
+}
+.content .home-abstract.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.content .abstract-more {
+    background: none;
+    border: 0;
+    padding: 2px 0 0;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    color: #4A6278;
+    cursor: pointer;
+}
+.content .abstract-more:hover,
+.content .abstract-more:focus {
+    color: #B8664D;
+    outline: none;
+}
+/* Publication cards: the whole card links to the paper */
+.content .publication-item.pub-card {
+    position: relative;
+    margin: 0 0 10px;
+    padding: 14px 18px;
+    background: rgba(44, 62, 80, 0.035);
+    border: 1px solid rgba(44, 62, 80, 0.08);
+    border-left: 3px solid rgba(74, 98, 120, 0.45);
+    border-radius: 4px;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.content .publication-item.pub-card:hover {
+    background: #fff;
+    border-color: rgba(44, 62, 80, 0.14);
+    border-left-color: #B8664D;
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.08);
+    transform: translateY(-1px);
+}
+.content .pub-card .publication-main {
+    position: static;
+    padding-right: 0;
+}
+.content .pub-card a.publication-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.content .pub-card:hover a.publication-title {
+    color: #B8664D;
+}
+.home-intro p {
+    text-align: left !important;
+}
+.contact-block {
+    text-align: center;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+.contact-block .address {
+    color: #555;
+    margin-bottom: 14px;
+}
+.contact-block .social a {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    margin: 0 3px;
+    border-radius: 50%;
+    color: #4A6278;
+    border: 1px solid rgba(74, 98, 120, 0.25);
+    text-decoration: none;
+}
+.contact-block .social a:hover {
+    color: #B8664D;
+    border-color: #B8664D;
+}
+
+@media (max-width: 600px) {
+    .dated-list.wide li {
+        grid-template-columns: 1fr;
+    }
+    .content .course-list li,
+    .content .resource-list li {
+        grid-template-columns: 1fr;
+        row-gap: 2px;
+    }
+    .content .course-list .term {
+        text-align: left;
+    }
 }

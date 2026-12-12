@@ -37,12 +37,6 @@
         })(window, document, "clarity", "script", "cxbjgpv0x6");
     </script>
 
-    <style>
-        /* Style the specific table with the "news" class to hide rows after the third one */
-        table.news tr:nth-child(n+5) {
-            display: none;
-        }
-    </style>    
 
 </head>
 
@@ -83,7 +77,7 @@
         </div>
         <div class="container roboto-slab-light" style="max-width:950px; background: rgba(255,255,255,0.82); padding-top:15px; padding-bottom:0px; margin-top:1px;">
             <div class="row">
-                <div class="col-md-9 col-xs-12">
+                <div class="col-md-9 col-xs-12 home-intro">
                     <p style="font-size:15px; text-align: justify;">
                         I am an Assistant Professor of Finance (tenure track) at  
                         <a href="https://www.aalto.fi/en/department-of-finance"
@@ -119,11 +113,9 @@
             <div style="font-size:11pt;">
                 <h3 style="text-align:center;">News</h3>
                 <div class="row lato-light" style="padding-left:15px;padding-right:15px;">
-                    <div id="table-news"></div>
+                    <div id="table-news" class="news-compact"></div>
                 </div>
-                <div class="row" style="padding-left:15px;padding-right:15px;text-align: right;">
-                    <a href="news.html">[all news]</a>
-                </div>
+                <p class="more-link" style="margin-bottom:0;"><a href="news.html">All news</a></p>
             </div>
         </div>
     </div>
@@ -131,194 +123,49 @@
 
 
                 <!-- ---------------------------------------------------------------------------------------------------------- -->
-                <!-- HIGHLIGHTS SECTION START -->
+                <!-- HIGHLIGHTS SECTION (rendered by publications.js from js/publications-data.js) -->
                 <!-- ---------------------------------------------------------------------------------------------------------- -->
                 <section id="highlights">
-                    <div class="container" style="max-width:970px; padding-top: 20px">
+                    <div class="container content home" style="max-width:970px;">
+                        <h3>Working Papers</h3>
+                        <div id="home-working" class="papers"></div>
 
-                        <!-- <div class="row text-center header">
-                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 animate-in" data-anim-type="fade-in-up">
-                                <h3>Research</h3>
-                                <hr>
-                            </div>
-                        </div> -->   
-
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                                <h3>Working Papers</h3>
-                            </div>                             
-                            <div class="col-sm-4" style="text-align: right;"></div>
-                            <div class="col-sm-8">
-                                <a href="https://dx.doi.org/10.2139/ssrn.7681378" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Code-Paper Consistency in Economics and Finance
-                                            <div class="authors">
-                                                (with P.F. Seidel, S. Seyfi, E. Vihriälä)
-                                            </div>              
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>                            
-                        </div>                        
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                            </div>                            
-                            <div class="col-sm-8">
-                                <a href="https://doi.org/10.48550/arXiv.2206.02871" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Cooperation among an anonymous group protected Bitcoin during failures of decentralization
-                                            <div class="authors">
-                                                (with A. Blackburn, Y. Eliaz, M.S. Shamim, D. Weisz, G. Seshadri, K. Kim, S. Hang, E. Lieberman Aiden)
-                                            </div>              
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>                            
-
-                       
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                                <h3>Recent Publications</h3>
-                            </div>
-                            <div class="col-sm-8">
-                                <a href="https://doi.org/10.1111/jofi.70100" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Do experimental asset market results replicate? High-powered preregistered replications of 17 key results
-                                            <div class="authors">
-                                                Huber, C., Holzmeister, F., Johannesson, M., König-Kersting, C., Dreber, A., Huber, J., Kirchler, M.
-                                            </div>              
-                                            <div class="journalinfo">
-                                                Journal of Finance, Forthcoming
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                              
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                            </div>
-                            <div class="col-sm-8">
-                                <a href="https://doi.org/10.1016/j.jbef.2025.101040" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Presenting return charts in investment decisions
-                                            <div class="authors">
-                                                Huber, C., Rose, J. (2025)
-                                            </div>                                                        
-                                            <div class="journalinfo">
-                                                Journal of Behavioral and Experimental Finance, 46, 101040
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>     
-                        </div>                        
-
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                            </div>
-                            <div class="col-sm-8">
-                                <a href="https://doi.org/10.1016/j.jbankfin.2024.107329" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Experimenting with Financial Professionals
-                                            <div class="authors">
-                                                Huber, C., König-Kersting, C., Marini M. M. (2025)
-                                            </div>                                                        
-                                            <div class="journalinfo">
-                                                Journal of Banking and Finance, 170, 107329
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>                        
-
-                        <div class="row">
-                            <div class="col-sm-4" style="text-align: right;">
-                            </div>
-                            <div class="col-sm-8">
-                                <a href="https://doi.org/10.1287/mnsc.2023.03556" target="_blank" class="clickable-panel">
-                                    <div class="panel panel-default btn-default">
-                                        <div class="panel-body">
-                                            Reproducibility in Management Science
-                                            <div class="authors">
-                                                Fišar, M., Greiner, B., Huber, C., Katok, E., Ozkes A. I., Management Science Reproducibility Collaboration (2024)
-                                            </div>                                                        
-                                            <div class="journalinfo">
-                                                Management Science, 70(3), pp. 1343-1356
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="row" style="padding-top: 60px; padding-left:15px;padding-right:15px;text-align: right;">
-                            <a href="research.html">[more research]</a>
-                        </div>                        
-
+                        <h3>Recent Publications</h3>
+                        <div id="home-recent" class="papers"></div>
+                        <p class="more-link"><a href="research.html">All research</a></p>
                     </div>
-                    
                 </section>
-                <!-- HIGHLIGHTS SECTION END -->
 
                 <!-- ---------------------------------------------------------------------------------------------------------- -->
-                <!-- CONTACT SECTION START -->
+                <!-- CONTACT SECTION -->
                 <!-- ---------------------------------------------------------------------------------------------------------- -->
                 <section id="contact">
-                    <div class="container" style="max-width:970px; padding-top: 50px">
-                        <div class="row text-center header">
-                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 animate-in" data-anim-type="fade-in-up">
-                                <h3>Contact</h3>
-                                <hr>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-xs-4 col-xs-offset-1 col-md-3 col-md-offset-2">
-                                <i class="fas fa-envelope"></i> christoph.huber at aalto.fi <br><br>
-                                <!-- <i class="fas fa-phone"></i> +43 (0) 1 313 36 6024 <br><br> -->
-                                <a href="https://scholar.google.com/citations?user=uTYLhs4AAAAJ&hl=en" target="_blank">
-                                    <div class="btn btn-default"><i class="fab fa-google"></i></div>
-                                </a>
-                                <a href="https://www.linkedin.com/in/christoph-huber-378b2b73/" target="_blank">
-                                    <div class="btn btn-default"><i class="fab fa-linkedin"></i></div>
-                                </a>
-                                <a href="https://www.researchgate.net/profile/Christoph_Huber7" target="_blank">
-                                    <div class="btn btn-default"><i class="fab fa-researchgate"></i></div>
-                                </a>
-                                <a href="https://www.github.com/chr-huber/" target="_blank">
-                                    <div class="btn btn-default"><i class="fab fa-github"></i></div>
-                                </a>
-                            </div>
-                            <div class="col-xs-6 col-md-5">
-                                Department of Finance <br>
-                                Aalto University School of Business <br>
+                    <div class="container content home" style="max-width:970px;">
+                        <h3>Contact</h3>
+                        <div class="contact-block">
+                            <p class="address">
+                                Department of Finance<br>
+                                Aalto University School of Business<br>
                                 Finland
-                            </div>
-                            <div class="col-xs-1 col-md-2"></div>
-                        </div>
-                        <div class="row">
-                            <p class="roboto-slab-regular" style="text-align:right; font-size:small; color: gray">
-                                Photo credit: Aalto University/Jaakko Kahilaniemi <br>
-                                © 2026 Christoph Huber
+                            </p>
+                            <p class="email">firstname.lastname at aalto.fi</p>
+                            <p class="social">
+                                <a href="https://scholar.google.com/citations?user=uTYLhs4AAAAJ&hl=en" target="_blank" title="Google Scholar" aria-label="Google Scholar"><i class="fab fa-google"></i></a>
+                                <a href="https://www.linkedin.com/in/christoph-huber-378b2b73/" target="_blank" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://www.researchgate.net/profile/Christoph_Huber7" target="_blank" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                                <a href="https://www.github.com/chr-huber/" target="_blank" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
                             </p>
                         </div>
+                        <p class="site-footer">Photo credit: Aalto University/Jaakko Kahilaniemi<br>© 2026 Christoph Huber</p>
                     </div>
                 </section>
-                <!-- CONTACT SECTION END -->
 
                 <div style="padding-bottom: 80px"></div>
 
                 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
                 <script src="js/bootstrap.min.js"></script>
+                <script src="js/publications-data.js"></script>
+                <script src="js/publications.js"></script>
 
                 <!-- Scrolling Nav JavaScript -->
                 <script src="js/jquery.easing.min.js"></script>
@@ -329,29 +176,6 @@
                     })
                 </script>
 
-                <script>
-                    function showmore() {
-                      var dots = document.getElementById("dots");
-                      var moreText = document.getElementById("more");
-                      var btnTextMore = document.getElementById("myBtnMore");
-                      var btnTextLess = document.getElementById("myBtnLess");
-
-                      var showmore = document.getElementById("showmore");
-
-                      if (showmore.style.display === "none") {
-                        showmore.style.display = "block";
-                        showmore.style.textAlign = "center";
-                        dots.style.display = "inline";
-                        moreText.style.display = "none";
-                        btnTextLess.style.display = "none";
-                      } else {
-                        showmore.style.display = "none";
-                        moreText.style.display = "inline";
-                        btnTextLess.style.display = "inline";
-                        dots.style.display = "none";
-                      }
-                    }
-                </script>
 
 </body>
 
