@@ -1,7 +1,27 @@
-// Publications data for research.html
-// Each entry: { id, year, title, titleUrl, authors, journalInfo, abstract, links, media (opt), authorNotes (opt) }
-// links: [{ label, url }]  →  rendered as a.pub-tag (external) or abstract/media collapse toggle
-// media: [{ text, url }]   →  rendered inside media collapse
+// Publications data for research.html (all) and index.html (working papers + latest 4 journal articles)
+//
+// HOW TO ADD A PAPER: copy the template below and paste it as the FIRST entry of the right list:
+//   journalArticles, bookChapters, crowdScience or workingPapers (order on the page = order here).
+// Keep the comma after "}". Leave out lines you don't need (e.g. no journalInfo for working papers).
+//
+//     {
+//         id: 'Huber2027Short',              // any unique name, no spaces
+//         year: 2027,                         // shown after the authors; leave out if forthcoming
+//         title: 'Paper title',
+//         titleUrl: 'https://doi.org/...',    // where the title links to
+//         authors: 'Huber, C., Coauthor, A.', // working papers use: '(with A. Coauthor, B. Coauthor)'
+//         journalInfo: 'Journal Name, 12(3), pp. 1-20',
+//         abstract: 'Abstract text ...',
+//         links: [
+//             { label: 'article', url: 'https://doi.org/...' },
+//             { label: 'preprint', url: 'https://ssrn.com/...' }
+//         ]
+//     },
+//
+// Optional: media: [{ text: 'Blog post', url: '...' }]   -> "media" link with a list of coverage
+// Optional: authorNotes: ['My role ...']                 -> bullet points under the authors
+// Optional: hideOnHome: true                             -> working paper not shown on the homepage
+// If a text contains an apostrophe ('), write it as \' or wrap the text in "double quotes" instead.
 
 window.PUBLICATIONS_DATA = {
 

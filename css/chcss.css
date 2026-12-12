@@ -818,6 +818,11 @@ html {
 .content.home .contact-block .social a {
     text-align: center;
 }
+.contact-block .social .icon-svg {
+    width: 1.05em;
+    height: 1em;
+    vertical-align: -0.125em;
+}
 .content.home .contact-block .social {
     margin-top: 10px;
 }

@@ -1,5 +1,16 @@
 // News data for index.html (latest 4) and news.html (all)
-// Each entry: { date: 'YYYY-MM', text }   (newest first; text may contain HTML: <a>, <i>)
+//
+// HOW TO ADD NEWS: copy the template below, paste it as the FIRST entry
+// (right after "window.NEWS_DATA = ["), fill it in, keep the comma after "}".
+//
+//     {
+//         date: '2027-01',
+//         text: 'Our paper <a href="https://doi.org/..." target="_blank">Paper title</a> has been accepted in the <i>Journal name</i>.'
+//     },
+//
+// - date: year-month, shown as 01/2027
+// - text: may use <a href="...">link</a> and <i>italics</i>.
+//   If the text itself contains an apostrophe ('), write it as \' (e.g. Dean\'s List).
 
 window.NEWS_DATA = [
     {
