@@ -15,6 +15,10 @@
 window.NEWS_DATA = [
     {
         date: '2026-12',
+        text: 'New working paper out on SSRN: <a href="https://dx.doi.org/10.2139/ssrn.7811238" target="_blank">Investing with AI? Survey Evidence from 26 Countries</a> (with Z. Zheng, K. Heimonen, H. Lehkonen, E. Rantapuska).'
+    },    
+    {
+        date: '2026-12',
         text: 'New working paper out on SSRN: <a href="https://dx.doi.org/10.2139/ssrn.7808019" target="_blank">What Matters to Investors Around the World</a> (with Q. Ouyang, E. Rantapuska, P. Smeets). Explore the data and find more information on <a href="https://fingips.aalto.fi" target="_blank">fingips.aalto.fi</a>.'
     },
     {
