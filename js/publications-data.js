@@ -346,6 +346,17 @@ window.PUBLICATIONS_DATA = {
     workingPapers: [
         {
             showOnHome: true,
+            id: 'Huber2026InvestingWithAI',
+            title: 'Investing with AI? Survey Evidence from 26 Countries',
+            titleUrl: 'https://dx.doi.org/10.2139/ssrn.7811238',
+            authors: '(with Z. Zheng, K. Heimonen, H. Lehkonen, E. Rantapuska)',
+            abstract: "We survey 14,953 individual investors on whether, how, and why they use AI. Adoption varies between 23% and 86% across 26 countries. Investors with higher financial literacy adopt AI more often, but this may reflect confidence rather than knowledge. These investors also have higher odds of using AI for information collection and learning, and believe that AI analyzes information better than they do. In contrast, less financially literate investors more often use AI for stock selection and market timing, and regard it as superior to human advisors. These patterns are similar across countries despite large differences in AI adoption.",
+            links: [
+                { label: 'preprint', url: 'https://dx.doi.org/10.2139/ssrn.7811238' }
+            ]
+        },                
+        {
+            showOnHome: true,
             id: 'Huber2026WhatMatters',
             title: 'What Matters to Investors Around the World',
             titleUrl: 'https://dx.doi.org/10.2139/ssrn.7808019',
